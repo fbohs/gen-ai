@@ -1,0 +1,47 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Corpora and derived artefacts: large and regenerable, not source.
+# Relevance judgments ARE source - they're hand-labeled and expensive to
+# recreate, so they stay tracked.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+!data/qrels/
+
+# Per-query records: ~3MB per run and regenerable in ~60s from the collection.
+# The run JSON next to them is 5KB and is the record worth keeping.
+data/results/*_per_query.jsonl
+
+# Model weights - these live in ~/.cache/huggingface, never in the repo
+models/
+*.gguf
+*.safetensors
+*.onnx
+
+# Experiment output
+experiments/**/out/
+*.log
+
+# Qdrant storage lives in the named Docker volume, but guard against a
+# stray bind-mount dropping it here
+qdrant_storage/
+
+# macOS
+.DS_Store

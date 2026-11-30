@@ -1,0 +1,15 @@
+# Streamlit defaults for the results viewer (experiments/01_simple_rag/ui.py).
+# Read from the working directory, so this applies when run from the project
+# root - which is also how the flat sibling imports resolve.
+
+[server]
+# Streamlit's own default binds 0.0.0.0 and advertises a public External URL.
+# Qdrant in this project is deliberately loopback-only and unauthenticated; a
+# results page on the LAN would be the one listening socket nobody decided to
+# open. Loopback here is the same decision, not a different one.
+address = "127.0.0.1"
+
+[browser]
+# This stack runs offline after the first model download. A viewer that phones
+# home on every page load contradicts that for no benefit.
+gatherUsageStats = false

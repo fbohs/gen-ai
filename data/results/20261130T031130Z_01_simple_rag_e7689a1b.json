@@ -1,0 +1,182 @@
+{
+  "run": {
+    "schema_version": 1,
+    "timestamp": "2026-11-30T03:12:25+00:00",
+    "experiment": "01_simple_rag",
+    "dataset": "fiqa",
+    "split": "test",
+    "collection_name": "01_simple_rag_fiqa_baai--bge-m3_token512-64-thresh512_e7689a1b",
+    "config_hash": "e7689a1b",
+    "dense_model": "BAAI/bge-m3",
+    "sparse_models": {
+      "bm25": "Qdrant/bm25"
+    },
+    "chunker": {
+      "strategy": "token",
+      "size": 512,
+      "overlap": 64,
+      "threshold": 512,
+      "tokenizer_id": "BAAI/bge-m3",
+      "impl": "token-decode-v1"
+    },
+    "limit": null,
+    "device": "mps",
+    "doc_k": 100,
+    "over_retrieval": 4,
+    "chunk_limit": 400,
+    "pooling": "max",
+    "metrics": [
+      "ndcg@10",
+      "recall@1",
+      "recall@5",
+      "recall@10",
+      "recall@100",
+      "mrr@10",
+      "precision@1",
+      "precision@5",
+      "precision@10"
+    ],
+    "primary_metric": "ndcg@10",
+    "clamped_metrics": {},
+    "num_queries": 648,
+    "collection_points": 60990,
+    "ingest_status": "complete",
+    "durations_sec": {
+      "model_load": 6.085,
+      "search": 54.96,
+      "evaluate": 0.083,
+      "total": 62.516
+    }
+  },
+  "configs": [
+    {
+      "name": "dense",
+      "dense": true,
+      "sparse": null,
+      "fusion": null,
+      "metrics": {
+        "ndcg@10": 0.4086699358138928,
+        "recall@1": 0.20552244823078158,
+        "recall@5": 0.39294413576820986,
+        "recall@10": 0.47066187841650803,
+        "recall@100": 0.707164243506836,
+        "mrr@10": 0.4985755927885558,
+        "precision@1": 0.41358024691358025,
+        "precision@5": 0.17993827160493828,
+        "precision@10": 0.11188271604938271
+      },
+      "timing": {
+        "search_sec": 28.093,
+        "evaluate_sec": 0.02,
+        "ms_per_query": 43.35,
+        "dense_encodings": 648,
+        "sparse_encodings": 0
+      },
+      "num_queries": 648,
+      "queries_without_relevant": 0,
+      "queries_missing_from_run": 0,
+      "rankings_ignored": 0,
+      "queries_below_depth": 0
+    },
+    {
+      "name": "dense+bm25+dbsf",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "dbsf",
+      "metrics": {
+        "ndcg@10": 0.3985063588134139,
+        "recall@1": 0.19887623521882783,
+        "recall@5": 0.3854803332812592,
+        "recall@10": 0.4769627449025597,
+        "recall@100": 0.6937812787349824,
+        "mrr@10": 0.4765193268665491,
+        "precision@1": 0.39351851851851855,
+        "precision@5": 0.17160493827160495,
+        "precision@10": 0.1095679012345679
+      },
+      "timing": {
+        "search_sec": 9.435,
+        "evaluate_sec": 0.021,
+        "ms_per_query": 14.56,
+        "dense_encodings": 0,
+        "sparse_encodings": 0
+      },
+      "num_queries": 648,
+      "queries_without_relevant": 0,
+      "queries_missing_from_run": 0,
+      "rankings_ignored": 0,
+      "queries_below_depth": 0
+    },
+    {
+      "name": "dense+bm25+rrf",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "metrics": {
+        "ndcg@10": 0.3897732113149643,
+        "recall@1": 0.19176032301032303,
+        "recall@5": 0.3805641075317001,
+        "recall@10": 0.4641062812359109,
+        "recall@100": 0.7008272848550626,
+        "mrr@10": 0.47270723104056434,
+        "precision@1": 0.38271604938271603,
+        "precision@5": 0.17067901234567903,
+        "precision@10": 0.10756172839506173
+      },
+      "timing": {
+        "search_sec": 9.461,
+        "evaluate_sec": 0.021,
+        "ms_per_query": 14.6,
+        "dense_encodings": 0,
+        "sparse_encodings": 0
+      },
+      "num_queries": 648,
+      "queries_without_relevant": 0,
+      "queries_missing_from_run": 0,
+      "rankings_ignored": 0,
+      "queries_below_depth": 0
+    },
+    {
+      "name": "bm25",
+      "dense": false,
+      "sparse": "bm25",
+      "fusion": null,
+      "metrics": {
+        "ndcg@10": 0.2392619594446056,
+        "recall@1": 0.11558152067411326,
+        "recall@5": 0.24275851035110296,
+        "recall@10": 0.29377323208341727,
+        "recall@100": 0.5376122077510966,
+        "mrr@10": 0.29748677248677247,
+        "precision@1": 0.2222222222222222,
+        "precision@5": 0.10462962962962963,
+        "precision@10": 0.06296296296296297
+      },
+      "timing": {
+        "search_sec": 7.97,
+        "evaluate_sec": 0.021,
+        "ms_per_query": 12.3,
+        "dense_encodings": 0,
+        "sparse_encodings": 648
+      },
+      "num_queries": 648,
+      "queries_without_relevant": 0,
+      "queries_missing_from_run": 0,
+      "rankings_ignored": 0,
+      "queries_below_depth": 0
+    }
+  ],
+  "ceiling": {
+    "metrics": {
+      "ndcg@10": 1.0,
+      "recall@1": 0.576736072569406,
+      "recall@5": 0.9721577291021736,
+      "recall@10": 0.997960372960373,
+      "recall@100": 1.0,
+      "mrr@10": 1.0,
+      "precision@1": 1.0,
+      "precision@5": 0.47716049382716047,
+      "precision@10": 0.26049382716049385
+    }
+  }
+}

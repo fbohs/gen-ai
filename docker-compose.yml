@@ -1,0 +1,30 @@
+name: gen-ai
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.2
+    container_name: genai-qdrant
+    restart: unless-stopped
+    ports:
+      # Loopback-bound on purpose: Qdrant runs with no auth below, so a
+      # 0.0.0.0 binding would hand read/write on every collection to anyone
+      # on the LAN. Widen this only after enabling the API key.
+      - "127.0.0.1:6333:6333"   # REST API + built-in web dashboard (/dashboard)
+      - "127.0.0.1:6334:6334"   # gRPC
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    environment:
+      QDRANT__LOG_LEVEL: ${QDRANT_LOG_LEVEL:-INFO}
+      QDRANT__TELEMETRY_DISABLED: "true"
+      # Auth is off. To turn it on: uncomment, set QDRANT_API_KEY in .env, and
+      # pass the same value as api_key= in every client. Required before you
+      # expose the port beyond loopback or point this at shared infra.
+      # QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY in .env}
+    # No container healthcheck: the image has no shell or curl, so an in-image
+    # probe can't run. Readiness is polled from the host against /readyz.
+
+volumes:
+  qdrant_storage:
+    # Named, not anonymous - survives `compose down` so embeddings outlive a
+    # container restart. Removing it means re-embedding everything.
+    name: genai-qdrant-storage

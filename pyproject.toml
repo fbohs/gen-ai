@@ -1,0 +1,78 @@
+[project]
+name = "genai"
+version = "0.1.0"
+description = "Offline RAG: hybrid dense+sparse retrieval over Qdrant, with reranking and IR evaluation."
+requires-python = ">=3.14"
+dependencies = [
+    "qdrant-client>=1.20.0",     # pairs with Qdrant server v1.20.2
+    "sentence-transformers>=6.3.0",  # dense embeddings + CrossEncoder reranking
+    "fastembed>=0.9.1",          # sparse (BM25/SPLADE); ST has no sparse support
+    "pydantic>=2.14.0",
+    "pydantic-settings>=2.16.0",
+    "pyarrow>=26.0.0",           # Parquet for chunked corpora and run artefacts
+]
+
+# No LLM/generation dependency on purpose. The retrieval stack is measured with
+# pure IR metrics (recall@k, nDCG, MRR) which need no generation. A generator
+# gets added when answer synthesis actually starts.
+#
+# Future: embedder fine-tuning will need `accelerate` + `datasets`.
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.0.0",
+    "ruff>=0.17.0",
+    "mypy>=2.4.0",
+]
+
+# Results viewer only. Kept out of the default deps so an ingest environment
+# never carries a web server (starlette/uvicorn/websockets) or pandas: the UI
+# reads data/results/*.json and nothing in the retrieval path imports it.
+#   uv run --extra ui streamlit run experiments/01_simple_rag/ui.py
+ui = [
+    "streamlit>=1.67.0",
+]
+
+# Not an installable package: experiments are self-contained directories of
+# flat modules, imported by path, not by a shared `genai` namespace.
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+# Each experiment dir is its own import root, so ruff's isort classifies flat
+# siblings (config, store, embedding) as first-party instead of third-party.
+src = ["tests", "experiments", "experiments/01_simple_rag"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF", "ASYNC", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]        # assert is the point
+"experiments/**" = ["T201"]  # print() is the point
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unreachable = true
+mypy_path = "experiments/01_simple_rag"
+
+# Vendored ML libs ship incomplete stubs; don't let that block strict mode on
+# our own code. pyarrow and tqdm have no py.typed at all; types-tqdm would be
+# another dep for one progress bar.
+[[tool.mypy.overrides]]
+module = ["sentence_transformers.*", "fastembed.*", "pyarrow.*", "tqdm.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+# Experiments are flat module dirs, not an installed package, so tests import
+# `config` directly. Mirrors mypy_path and ruff's src.
+pythonpath = ["experiments/01_simple_rag"]
+markers = [
+    "integration: needs a live Qdrant on :6333 (deselect with -m 'not integration')",
+    "slow: downloads or runs an embedding model",
+]
