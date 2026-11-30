@@ -5,7 +5,6 @@ leave this file when they land; findings they produce go to `GOTCHAS.md`.
 
 | Item | When |
 |---|---|
-| `git init` + first commit | **Due now** — experiment 01 is complete and verified |
 | Experiment 02: cross-encoder reranker (`bge-reranker-v2-m3`) | Next. Measured headroom, see below |
 | SPLADE ablation | Code exists, never ingested. See below |
 | Experiment 03: LLM generation / agentic RAG | After 02 |
